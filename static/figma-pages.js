@@ -1,0 +1,1 @@
+const feedback=document.querySelector('#feedback');document.querySelectorAll('[data-message]').forEach(b=>b.addEventListener('click',()=>{feedback.textContent=b.dataset.message;feedback.hidden=false;feedback.scrollIntoView({block:'nearest',behavior:'smooth'})}));
