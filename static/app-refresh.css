@@ -82,3 +82,56 @@ html[data-map-theme=night] #map .maplibregl-canvas,html[data-map-theme=night] #r
 html[data-map-theme=night] #map,html[data-map-theme=night] #report-map{background:#20282d}
 @media(min-width:560px){body[data-page=home] .phone{border-radius:24px;overflow:hidden}body[data-page=routes] .phone,body[data-page=report] .phone,body[data-page=my] .phone{border-radius:24px 24px 0 0;overflow:clip}body[data-page=routes] header,body[data-page=report] header,body[data-page=my] header{border-radius:24px 24px 20px 20px}}
 body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:26px!important}
+
+/* Map-first interface: compact route planner and image-led camera strip. */
+:root{--app-deep:#123d59;--app-blue:#146b9b;--app-ink:#153449}
+body[data-page] nav,body[data-page=home] nav{border-radius:20px 20px 0 0;box-shadow:0 -1px 0 #e8eff2;padding-left:18px;padding-right:18px}
+body[data-page] nav a,body[data-page=home] nav a{background:transparent!important;min-width:58px;border-radius:0!important;gap:3px;font-size:10px;color:#92a0a8}
+body[data-page] nav a.active,body[data-page=home] nav a.active{background:transparent!important;color:#146b9b!important;border:0!important}
+body[data-page] nav a span,body[data-page=home] nav a span{width:24px;height:24px;display:grid;place-items:center}
+body[data-page] nav a svg{width:22px;height:22px;display:block}
+body[data-page=home] .home-header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+body[data-page=home] .brand{font-size:22px;letter-spacing:.03em}
+body[data-page=home] .brand-sub{font-size:11px}
+body[data-page=home] .home-sheet[data-state=collapsed]{height:240px}
+body[data-page=home] .home-sheet{border-radius:24px 24px 0 0}
+.sheet-handle{padding:10px 17px 6px}.sheet-grip{margin-bottom:7px;width:34px;height:3px}
+.sheet-eyebrow{font-size:9px;letter-spacing:.09em;font-weight:700;color:#79909c}.sheet-header h1{font-size:19px;margin:0;color:#12364c}
+#sheet-toggle{font-size:12px;padding:7px 11px;background:#eef5f8;color:#236683}
+#camera-strip{padding:0 17px 10px}.camera-strip-title strong{font-size:13px;color:#54727f;font-weight:600}.camera-strip-title button{font-size:12px}
+.camera-carousel{gap:10px;scrollbar-width:none;padding:8px 0 3px}.camera-carousel::-webkit-scrollbar{display:none}
+.camera-card{position:relative;flex:0 0 170px;height:126px;background:#dce7ec;border-radius:13px;overflow:hidden;padding:0;text-align:left;isolation:isolate}
+.camera-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071b29dd);z-index:-1;pointer-events:none}
+.camera-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;z-index:-2}
+.camera-card strong,.camera-card span{position:absolute;left:11px;right:8px;color:#fff;text-shadow:0 1px 5px #0009;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camera-card strong{bottom:23px;font-size:13px;padding:0}.camera-card span{bottom:9px;font-size:10px;color:#e4eef2;padding:0}
+body[data-page=home] #locate{bottom:calc(325px + env(safe-area-inset-bottom))}
+/* The map remains visible while route options scroll in the bottom sheet. */
+body[data-page=routes]{height:100dvh;overflow:hidden}
+body[data-page=routes] .phone{position:relative;height:100dvh;min-height:0;overflow:hidden;padding:0;background:#d9e5ea}
+body[data-page=routes] header{position:absolute;z-index:30;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;padding:11px 15px;background:#fff;border-radius:14px;box-shadow:0 5px 22px #14324718;display:flex;align-items:center;gap:11px}
+body[data-page=routes] header .brand{font-size:18px;color:#15577c;letter-spacing:.02em}
+body[data-page=routes] header .small{order:3;margin-left:auto;font-size:10px}
+body[data-page=routes] header h1{font-size:15px;font-weight:600;margin:0;padding-left:11px;border-left:1px solid #dbe7eb;letter-spacing:0}
+body[data-page=routes] .map-wrap{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+body[data-page=routes] #locate{top:calc(81px + env(safe-area-inset-top));right:16px;padding:10px 13px;font-size:12px}
+body[data-page=routes] .panel{position:absolute;z-index:35;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));max-height:min(55dvh,465px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:19px 18px 20px;border-radius:24px 24px 0 0;box-shadow:0 -8px 26px #17374720}
+body[data-page=routes] .panel h2{font-size:20px;line-height:1.2;margin:0;color:#14374b}
+body[data-page=routes] .panel>.hint{font-size:12px;margin-top:4px;line-height:1.4}
+body[data-page=routes] .route-fields{gap:0;margin:12px 0 10px;padding:3px 12px;background:#f4f8fa;border-radius:14px}
+body[data-page=routes] .route-field{padding:9px 0;background:transparent;border-radius:0}
+body[data-page=routes] .route-field+.route-field{border-top:1px solid #e0e9ed}
+body[data-page=routes] .route-field label{font-size:11px;color:#758e9c;margin-bottom:5px}
+body[data-page=routes] .field-row{gap:7px}
+body[data-page=routes] .field-row input{min-height:39px;padding:8px 10px;font-size:14px;border:0;background:#fff}
+body[data-page=routes] .field-row button{min-width:52px;padding:8px;border-radius:10px;font-size:13px}
+body[data-page=routes] .field-tools{margin:5px 0 2px;gap:5px}
+body[data-page=routes] .field-tools button{font-size:11px;padding:5px 8px;background:#e7f1f5}
+body[data-page=routes] .route-field>span{font-size:11px}
+body[data-page=routes] .buttons button{min-height:42px;padding:9px;font-size:13px}
+body[data-page=routes] #route-status,body[data-page=routes] .privacy{font-size:11px;margin:8px 0 0;line-height:1.4}
+body[data-page=routes] #route-result{margin-top:12px}
+body[data-page=routes] nav{position:absolute;width:100%;bottom:0}
+body[data-page=routes] .maplibregl-ctrl-top-left{top:calc(72px + env(safe-area-inset-top))}
+body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(min(55dvh,465px) + 78px + env(safe-area-inset-bottom))!important}
+@media(max-height:640px){body[data-page=routes] .panel{max-height:52dvh}body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(52dvh + 78px + env(safe-area-inset-bottom))!important}}
