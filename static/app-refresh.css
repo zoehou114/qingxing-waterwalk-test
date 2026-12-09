@@ -81,3 +81,4 @@ body[data-page=routes] .maplibregl-ctrl-bottom-right,body[data-page=report] .map
 html[data-map-theme=night] #map .maplibregl-canvas,html[data-map-theme=night] #report-map .maplibregl-canvas{filter:invert(0.88) hue-rotate(180deg) brightness(1.05) contrast(.95)}
 html[data-map-theme=night] #map,html[data-map-theme=night] #report-map{background:#20282d}
 @media(min-width:560px){body[data-page=home] .phone{border-radius:24px;overflow:hidden}body[data-page=routes] .phone,body[data-page=report] .phone,body[data-page=my] .phone{border-radius:24px 24px 0 0;overflow:clip}body[data-page=routes] header,body[data-page=report] header,body[data-page=my] header{border-radius:24px 24px 20px 20px}}
+body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:26px!important}
