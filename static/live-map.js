@@ -48,18 +48,19 @@
     '北醫':{query:'臺北醫學大學'},'台大醫院':{query:'國立臺灣大學醫學院附設醫院'},'榮總':{query:'臺北榮民總醫院'},'台北榮總':{query:'臺北榮民總醫院'},
     '淡水老街':{query:'淡水老街'},'西門町':{query:'西門町'},'北藝中心':{query:'臺北表演藝術中心'}
   };
-  let searchPosition=null,searchPositionPending=null;
+  let searchPosition=null,searchPositionPending=null;const searchControllers=new WeakMap();
   function getSearchPosition(){
     if(searchPosition&&Date.now()-searchPosition.at<10000)return Promise.resolve(searchPosition);
     if(searchPositionPending)return searchPositionPending;
     if(!navigator.geolocation)return Promise.resolve(null);
-    searchPositionPending=new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>{
+    searchPositionPending=new Promise(resolve=>{let settled=false;const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(value)};const timer=setTimeout(()=>finish(null),12000);navigator.geolocation.getCurrentPosition(p=>{
       const {latitude,longitude,accuracy}=p.coords;
-      if(Number.isFinite(latitude)&&Number.isFinite(longitude)){searchPosition={lat:latitude,lng:longitude,accuracy,at:Date.now()};resolve(searchPosition)}else resolve(null);
-    },()=>resolve(null),{enableHighAccuracy:true,timeout:10000,maximumAge:10000})).finally(()=>{searchPositionPending=null});
+      if(Number.isFinite(latitude)&&Number.isFinite(longitude)){searchPosition={lat:latitude,lng:longitude,accuracy,at:Date.now()};finish(searchPosition)}else finish(null);
+    },()=>finish(null),{enableHighAccuracy:true,timeout:10000,maximumAge:10000})}).finally(()=>{searchPositionPending=null});
     return searchPositionPending;
   }
   async function search(query,out,msg,onSelect){
+    searchControllers.get(out)?.abort();const searchController=new AbortController();searchControllers.set(out,searchController);
     const request=String(Number(out.dataset.searchRequest||0)+1);out.dataset.searchRequest=request;
     const current=()=>out.dataset.searchRequest===request;
     out.replaceChildren();if(!query){msg.textContent='請輸入地點名稱。';return}
@@ -68,12 +69,12 @@
     const center=anchor||map.getCenter(), alias=placeAliases[query.toLowerCase()]||placeAliases[query], searchQuery=alias?.query||query, category=/^(捷運|捷運站|地鐵|地鐵站)$/.test(query)?'railway:station':/^(圖書館|書館)$/.test(query)?'amenity:library':null;
     msg.textContent=category?'正在搜尋附近'+query+'…':'搜尋中…';
     try{
-      const queryUrl=bbox=>`https://photon.komoot.io/api/?q=${encodeURIComponent(searchQuery)}&lat=${center.lat}&lon=${center.lng}&limit=50&location_bias_scale=0.1&bbox=${bbox}`;
+      const queryUrl=bbox=>`https://photon.komoot.io/api/?q=${encodeURIComponent(searchQuery)}&lat=${center.lat}&lon=${center.lng}&limit=30&location_bias_scale=0.1&bbox=${bbox}`;
       const latSpan=0.09,lonSpan=0.09/Math.max(0.3,Math.cos(center.lat*Math.PI/180));
       const localBox=[center.lng-lonSpan,center.lat-latSpan,center.lng+lonSpan,center.lat+latSpan].map(n=>n.toFixed(5)).join(',');
       const nationalBox='118,21,123,26.5';
       const url=category?`https://photon.komoot.io/reverse?lat=${center.lat}&lon=${center.lng}&radius=5&limit=30&osm_tag=${encodeURIComponent(category)}`:queryUrl(alias?nationalBox:localBox);
-      async function fetchSearch(target){const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);try{return await fetch(target,{signal:abort.signal})}finally{clearTimeout(timer)}}
+      async function fetchSearch(target){const timer=setTimeout(()=>searchController.abort(),40000);try{return await fetch(target,{signal:searchController.signal})}finally{clearTimeout(timer)}}
       let data,failed=false;try{const response=await fetchSearch(url);if(!response.ok)throw Error();data=await response.json();if(!category&&!alias&&!(data.features||[]).length){const broad=await fetchSearch(queryUrl(nationalBox));if(!broad.ok)throw Error();data=await broad.json()}}catch(e){failed=true;data={features:[]}}if(!current())return;
       const seen=new Set(),list=[];
       const distance=(lat,lon)=>{const r=Math.PI/180,dy=(lat-center.lat)*r,dx=(lon-center.lng)*r,x=Math.sin(dy/2)**2+Math.cos(lat*r)*Math.cos(center.lat*r)*Math.sin(dx/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,x)))};
@@ -86,7 +87,7 @@
   if(isHome){
     if(window.initCctv) window.initCctv(map);
     let homeSearchTimer;$('#search-button').onclick=()=>{clearTimeout(homeSearchTimer);search($('#place-search').value.trim(),$('#search-results'),$('#search-status'),(coordinates,name)=>{map.flyTo({center:coordinates,zoom:16});if(searchMarker)searchMarker.remove();searchMarker=new maplibregl.Marker({color:'#176fc0'}).setLngLat(coordinates).setPopup(new maplibregl.Popup().setText(name)).addTo(map)})};
-    $('#place-search').addEventListener('input',()=>{clearTimeout(homeSearchTimer);$('#search-results').dataset.searchRequest=String(Number($('#search-results').dataset.searchRequest||0)+1);if($('#place-search').value.trim().length>=2)homeSearchTimer=setTimeout(()=>$('#search-button').click(),900);else $('#search-results').replaceChildren()});
+    $('#place-search').addEventListener('input',()=>{clearTimeout(homeSearchTimer);searchControllers.get($('#search-results'))?.abort();$('#search-results').dataset.searchRequest=String(Number($('#search-results').dataset.searchRequest||0)+1);if($('#place-search').value.trim().length>=2)homeSearchTimer=setTimeout(()=>$('#search-button').click(),1400);else $('#search-results').replaceChildren()});
     $('#place-search').addEventListener('keydown',e=>{if(e.key==='Enter')$('#search-button').click()});
     function metersBetween(a,b){const rad=Math.PI/180,dLat=(a[1]-b[1])*rad,dLon=(a[0]-b[0])*rad,x=Math.sin(dLat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dLon/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,x)))}
     function renderNearby(){const box=$('#nearby-reports');box.replaceChildren();if(!currentLocation)return;const nearby=reports.map(r=>({r,dist:metersBetween(currentLocation,[r.lng,r.lat])})).filter(x=>x.dist<=1000).sort((a,b)=>a.dist-b.dist);if(!reportsLoaded){box.textContent='無法讀取回報，請重新整理。';return}if(!nearby.length){box.textContent='目前 1 公里內沒有已儲存的回報，不代表沒有積水。';return}for(const {r,dist} of nearby.slice(0,8)){const card=document.createElement('article'),title=document.createElement('strong'),info=document.createElement('p'),img=document.createElement('img'),link=document.createElement('button');card.className='nearby-card';title.textContent=r.location;info.textContent=`${r.condition} · 約 ${Math.round(dist)} 公尺（直線） · ${new Date(r.createdAt).toLocaleString('zh-TW')}`;img.src=r.photoUrl;img.alt='現場回報照片';img.className='nearby-photo';link.type='button';link.textContent='在地圖查看';link.onclick=()=>showReport(r);card.append(title,img,info,link);box.append(card)}}
@@ -106,7 +107,7 @@
   let selectedRoute=null,navWatch=null,navMarker=null; function stopNavigation(){if(navWatch!==null)navigator.geolocation.clearWatch(navWatch);navWatch=null;if(navMarker){navMarker.remove();navMarker=null}$('#navigation').hidden=true;$('#start-navigation').hidden=false} function clearRoute(){stopNavigation();document.body.classList.remove('route-preview');selectedRoute=null;if(map.getSource('walking-alternatives'))map.getSource('walking-alternatives').setData({type:'FeatureCollection',features:[]});if(controller){controller.abort();controller=null}if(map.getSource('walking-route'))map.getSource('walking-route').setData({type:'FeatureCollection',features:[]});result.hidden=true}
   function reset(){clearRoute();points=[null,null];markers.forEach(m=>m?.remove());markers=[null,null];activePick=null;for(const key of ['start','end']){$('#'+key+'-input').value='';$('#'+key+'-results').replaceChildren()}status.textContent='請搜尋地點或選擇要在地圖設定的起點或終點。';show()}
   function setPoint(index,lng,lat,name){const out=$('#'+(index===0?'start':'end')+'-results');out.dataset.searchRequest=String(Number(out.dataset.searchRequest||0)+1);out.replaceChildren();clearRoute();if(markers[index])markers[index].remove();points[index]={coords:[lng,lat],name};markers[index]=new maplibregl.Marker({color:index===0?'#176fc0':'#c47023'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup().setText(index===0?'起點':'終點')).addTo(map);$('#'+(index===0?'start':'end')+'-input').value=name;activePick=null;status.textContent=(index===0?'起點':'終點')+'已設定，可隨時修改。';show()}
-  for(const [key,index] of [['start',0],['end',1]]){const input=$('#'+key+'-input'),out=$('#'+key+'-results');let timer;$('#'+key+'-search').onclick=()=>{clearTimeout(timer);search(input.value.trim(),out,status,(coords,name)=>{setPoint(index,coords[0],coords[1],name);map.flyTo({center:coords,zoom:16})})};input.addEventListener('input',()=>{clearTimeout(timer);out.dataset.searchRequest=String(Number(out.dataset.searchRequest||0)+1);if(input.value.trim().length>=2)timer=setTimeout(()=>$('#'+key+'-search').click(),900);else out.replaceChildren()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(timer);$('#'+key+'-search').click()}});input.addEventListener('input',()=>{if(points[index]&&input.value!==points[index].name){clearRoute();points[index]=null;markers[index]?.remove();markers[index]=null;status.textContent='輸入後請搜尋並選擇地點。';show()}});$('#'+key+'-pick').onclick=()=>{activePick=index;status.textContent='請點選地圖設定'+(index===0?'起點。':'終點。');show();document.querySelector('#map').scrollIntoView({behavior:'smooth',block:'center'})}}
+  for(const [key,index] of [['start',0],['end',1]]){const input=$('#'+key+'-input'),out=$('#'+key+'-results');let timer;$('#'+key+'-search').onclick=()=>{clearTimeout(timer);search(input.value.trim(),out,status,(coords,name)=>{setPoint(index,coords[0],coords[1],name);map.flyTo({center:coords,zoom:16})})};input.addEventListener('input',()=>{clearTimeout(timer);searchControllers.get(out)?.abort();out.dataset.searchRequest=String(Number(out.dataset.searchRequest||0)+1);if(input.value.trim().length>=2)timer=setTimeout(()=>$('#'+key+'-search').click(),1400);else out.replaceChildren()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(timer);$('#'+key+'-search').click()}});input.addEventListener('input',()=>{if(points[index]&&input.value!==points[index].name){clearRoute();points[index]=null;markers[index]?.remove();markers[index]=null;status.textContent='輸入後請搜尋並選擇地點。';show()}});$('#'+key+'-pick').onclick=()=>{activePick=index;status.textContent='請點選地圖設定'+(index===0?'起點。':'終點。');show();document.querySelector('#map').scrollIntoView({behavior:'smooth',block:'center'})}}
   map.on('click',e=>{if(activePick===null)return;setPoint(activePick,e.lngLat.lng,e.lngLat.lat,`地圖選點 ${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}`)});
   $('#reset').onclick=reset;
   function locateStart(){if(!navigator.geolocation){status.textContent='此瀏覽器不支援定位。';return}status.textContent='正在取得位置，請允許瀏覽器使用定位。';navigator.geolocation.getCurrentPosition(p=>{const {latitude,longitude}=p.coords;map.flyTo({center:[longitude,latitude],zoom:16});setPoint(0,longitude,latitude,'我的所在位置')},(err)=>{let cached;try{cached=JSON.parse(sessionStorage.getItem('qingxing_location')||'null')}catch(e){}if(cached&&Date.now()-cached.at<300000){map.flyTo({center:[cached.longitude,cached.latitude],zoom:16});setPoint(0,cached.longitude,cached.latitude,'最近一次定位（可能有誤差）');status.textContent='目前定位失敗，已使用 5 分鐘內的上次定位，請確認位置。'}else status.textContent=geoError(err)},{enableHighAccuracy:false,timeout:20000,maximumAge:60000})}
