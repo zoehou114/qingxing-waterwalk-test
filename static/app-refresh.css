@@ -71,3 +71,13 @@ body[data-page=my] #reports{padding:12px 0;min-height:92px}
 body[data-page=my] .report-photo,body[data-page=report] #preview{border-radius:10px}
 body[data-page=report] .disclaimer,body[data-page=my] .disclaimer{font-size:12px;color:#718997;line-height:1.6}
 @media(max-width:360px){body[data-page=home] .brand-sub{display:none}body[data-page=report] .content,body[data-page=my] .content{padding-left:12px;padding-right:12px}.camera-card{flex-basis:135px}}
+
+/* Round the app surfaces while keeping map credits available. */
+body[data-page=routes] .map-wrap{overflow:hidden;border-radius:18px;margin:0 10px;width:calc(100% - 20px)}
+body[data-page=report] header,body[data-page=my] header{border-radius:0 0 22px 22px}
+body[data-page=routes] header{border-radius:0 0 20px 20px}
+body[data-page=routes] .maplibregl-ctrl-bottom-right,body[data-page=report] .maplibregl-ctrl-bottom-right{bottom:0!important}
+.maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px;border-radius:12px!important}
+html[data-map-theme=night] #map .maplibregl-canvas,html[data-map-theme=night] #report-map .maplibregl-canvas{filter:invert(0.92) hue-rotate(180deg) brightness(.8) contrast(1.08)}
+html[data-map-theme=night] #map,html[data-map-theme=night] #report-map{background:#20282d}
+@media(min-width:560px){body[data-page=home] .phone{border-radius:24px;overflow:hidden}body[data-page=routes] .phone,body[data-page=report] .phone,body[data-page=my] .phone{border-radius:24px 24px 0 0;overflow:clip}body[data-page=routes] header,body[data-page=report] header,body[data-page=my] header{border-radius:24px 24px 20px 20px}}
