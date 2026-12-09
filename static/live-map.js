@@ -48,11 +48,23 @@
     '北醫':{query:'臺北醫學大學'},'台大醫院':{query:'國立臺灣大學醫學院附設醫院'},'榮總':{query:'臺北榮民總醫院'},'台北榮總':{query:'臺北榮民總醫院'},
     '淡水老街':{query:'淡水老街'},'西門町':{query:'西門町'},'北藝中心':{query:'臺北表演藝術中心'}
   };
+  let searchPosition=null,searchPositionPending=null;
+  function getSearchPosition(){
+    if(searchPosition&&Date.now()-searchPosition.at<10000)return Promise.resolve(searchPosition);
+    if(searchPositionPending)return searchPositionPending;
+    if(!navigator.geolocation)return Promise.resolve(null);
+    searchPositionPending=new Promise(resolve=>navigator.geolocation.getCurrentPosition(p=>{
+      const {latitude,longitude,accuracy}=p.coords;
+      if(Number.isFinite(latitude)&&Number.isFinite(longitude)){searchPosition={lat:latitude,lng:longitude,accuracy,at:Date.now()};resolve(searchPosition)}else resolve(null);
+    },()=>resolve(null),{enableHighAccuracy:true,timeout:10000,maximumAge:10000})).finally(()=>{searchPositionPending=null});
+    return searchPositionPending;
+  }
   async function search(query,out,msg,onSelect){
     const request=String(Number(out.dataset.searchRequest||0)+1);out.dataset.searchRequest=request;
     const current=()=>out.dataset.searchRequest===request;
     out.replaceChildren();if(!query){msg.textContent='請輸入地點名稱。';return}
-    const anchor=isHome&&currentLocation?{lng:currentLocation[0],lat:currentLocation[1]}:(!isHome&&points[0]?{lng:points[0].coords[0],lat:points[0].coords[1]}:null);
+    msg.textContent='正在取得目前位置，請允許定位…';
+    const anchor=await getSearchPosition();if(!current())return;
     const center=anchor||map.getCenter(), alias=placeAliases[query.toLowerCase()]||placeAliases[query], searchQuery=alias?.query||query, category=/^(捷運|捷運站|地鐵|地鐵站)$/.test(query)?'railway:station':/^(圖書館|書館)$/.test(query)?'amenity:library':null;
     msg.textContent=category?'正在搜尋附近'+query+'…':'搜尋中…';
     try{
@@ -67,8 +79,8 @@
       const distance=(lat,lon)=>{const r=Math.PI/180,dy=(lat-center.lat)*r,dx=(lon-center.lng)*r,x=Math.sin(dy/2)**2+Math.cos(lat*r)*Math.cos(center.lat*r)*Math.sin(dx/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,x)))};
       if(alias?.coords)list.push({name:alias.name,coords:alias.coords,dist:distance(alias.coords[1],alias.coords[0]),place:alias.place});
       for(const f of data.features||[]){if(f.geometry?.type!=='Point')continue;const p=f.properties||{},coords=f.geometry.coordinates;if(!Array.isArray(coords)||!Number.isFinite(coords[0])||!Number.isFinite(coords[1]))continue;if((p.countrycode&&p.countrycode.toUpperCase()!=='TW')||coords[0]<118||coords[0]>123||coords[1]<21||coords[1]>26.5)continue;if(alias?.coords&&distanceToRoute(coords,[alias.coords,[alias.coords[0]+0.000001,alias.coords[1]]])<20)continue;let name=p.name||'';if(category==='amenity:library'&&/^(library|圖書館)$/i.test(name))name='圖書館（名稱未提供）';if(!name)continue;if(category==='railway:station'&&p.osm_key!=='railway')continue;if(category==='railway:station'&&/[\u4e00-\u9fff]/.test(name)&&!/(站|車站)$/.test(name))name+='站';const key=name.toLowerCase()+':'+coords.map(x=>x.toFixed(4)).join(',');if(seen.has(key))continue;seen.add(key);const dist=distance(coords[1],coords[0]);const cities={'Taipei':'臺北市','New Taipei':'新北市','Taoyuan':'桃園市','Taiwan':'臺灣'};const place=[cities[p.city]||p.city,p.district,p.street?`${p.street}${p.housenumber||''}`:null].filter(x=>x&&(/[\u4e00-\u9fff]/.test(x))).join('・');list.push({name,coords,dist,place})}
-      if(!alias?.coords)list.sort((a,b)=>a.dist-b.dist);msg.textContent=failed&&!list.length?'搜尋服務暫時無法使用，請稍後再試或在地圖選點。':list.length?(category?((anchor?'依目前位置或起點排序':'依地圖中心附近排序；可先使用目前位置')+(category==='railway:station'?'（可能包含火車站）：':'：')):(anchor?'依所選位置由近到遠排序（直線距離）：':'依地圖中心由近到遠排序（直線距離）：')):'找不到符合的地點，請換個名稱或在地圖選擇。';
-      for(const item of list.slice(0,8)){const button=document.createElement('button'),title=document.createElement('strong'),detail=document.createElement('span');button.type='button';title.textContent=item.name;const d=item.dist<1000?`約 ${Math.round(item.dist)} 公尺`:`約 ${(item.dist/1000).toFixed(1)} 公里`;detail.textContent=[item.place,d,anchor?'距離所選位置':'距離地圖中心'].filter(Boolean).join('・');button.append(title,detail);button.onclick=()=>{out.dataset.searchRequest=String(Number(out.dataset.searchRequest||0)+1);onSelect(item.coords,item.name);out.replaceChildren();msg.textContent='已選擇：'+item.name};out.append(button)}
+      if(!alias?.coords)list.sort((a,b)=>a.dist-b.dist);msg.textContent=failed&&!list.length?'搜尋服務暫時無法使用，請稍後再試或在地圖選點。':list.length?(category?((anchor?'依目前位置排序':'未取得定位，暫以地圖中心排序')+(category==='railway:station'?'（可能包含火車站）：':'：')):(anchor?'依目前位置由近到遠排序（直線距離）：':'未取得目前位置，暫以地圖中心排序；請允許定位後重試：')):'找不到符合的地點，請換個名稱或在地圖選擇。';
+      for(const item of list.slice(0,8)){const button=document.createElement('button'),title=document.createElement('strong'),detail=document.createElement('span');button.type='button';title.textContent=item.name;const d=item.dist<1000?`約 ${Math.round(item.dist)} 公尺`:`約 ${(item.dist/1000).toFixed(1)} 公里`;detail.textContent=[item.place,d,anchor?'距離目前位置':'距離地圖中心（未取得定位）'].filter(Boolean).join('・');button.append(title,detail);button.onclick=()=>{out.dataset.searchRequest=String(Number(out.dataset.searchRequest||0)+1);onSelect(item.coords,item.name);out.replaceChildren();msg.textContent='已選擇：'+item.name};out.append(button)}
     }catch{if(current())msg.textContent='搜尋服務暫時無法使用，可在地圖上選擇或稍後再試。'}
   }
   if(isHome){
