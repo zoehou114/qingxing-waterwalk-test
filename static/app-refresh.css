@@ -1,0 +1,73 @@
+/* 晴行 — map-led mobile interface */
+:root{--app-ink:#142f45;--app-muted:#768c9a;--app-blue:#18679a;--app-deep:#103f61;--app-surface:#fff;--app-bg:#edf3f5;--app-line:#e4edf0}
+body{background:#e5edf0;color:var(--app-ink);font-family:system-ui,-apple-system,'Microsoft JhengHei',sans-serif}
+.phone{background:var(--app-bg);max-width:520px}
+button,input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #efa048;outline-offset:2px}
+/* Shared app tab bar */
+body[data-page] nav,body[data-page=home] nav{height:calc(76px + env(safe-area-inset-bottom));padding:4px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;border:0;border-radius:22px 22px 0 0;box-shadow:0 -5px 20px #22445a12}
+body[data-page] nav a,body[data-page=home] nav a{position:relative;min-width:62px;border:0!important;border-radius:12px!important;color:#8b9ba4;font-size:11px;font-weight:500;gap:3px}
+body[data-page] nav a span,body[data-page=home] nav a span{background:transparent!important;font-size:23px;color:inherit}
+body[data-page] nav a.active,body[data-page=home] nav a.active{color:#176b9c!important;background:#eaf4fa!important;font-weight:700}
+/* Home: search over the map, information sheet below */
+body[data-page=home] .phone{background:#dbe8ec}
+body[data-page=home] .home-header{padding:calc(14px + env(safe-area-inset-top)) 17px 10px;background:linear-gradient(#fff 72%,#ffffffeb);border:0}
+body[data-page=home] .brandline{align-items:center;gap:8px}
+body[data-page=home] .brand{font-size:23px;letter-spacing:.05em;color:#154e70}
+body[data-page=home] .brand-sub{font-size:11px;color:#77919e}
+body[data-page=home] .search>div:first-of-type{background:#fff;border:1px solid #e2edf1;border-radius:15px;box-shadow:0 5px 20px #163e5c1c}
+body[data-page=home] .search input{padding:13px 15px;font-size:15px}
+body[data-page=home] .search button{border-radius:11px;background:#176b9c;padding:9px 15px}
+body[data-page=home] #search-results{border:0;border-radius:14px;box-shadow:0 8px 24px #163e5c22}
+body[data-page=home] .home-sheet{bottom:calc(76px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 28px #173c4f20}
+body[data-page=home] .home-sheet[data-state=collapsed]{height:249px}
+body[data-page=home] .home-sheet[data-state=half]{height:min(53dvh,470px)}
+.sheet-handle{padding:10px 18px 9px}.sheet-grip{border-radius:9px;background:#c4d3da;width:38px}
+.sheet-header h1{font-size:19px;color:#17394e}.sheet-eyebrow{font-size:11px;color:#8ba0ac;letter-spacing:.04em}
+#sheet-toggle{background:#edf5f9;border-radius:18px;color:#176b9c;padding:8px 13px}
+body[data-page=home] #locate{bottom:calc(338px + env(safe-area-inset-bottom));background:#fff;border:0;border-radius:22px;box-shadow:0 3px 14px #163e5c26}
+#camera-strip{padding:2px 18px 10px}.camera-strip-title{font-size:15px}.camera-strip-title button{font-size:12px;color:#6b95ab}
+.camera-carousel{gap:11px;padding:8px 0}.camera-card{flex-basis:148px;background:#f2f7f9;border:0;border-radius:12px;padding:5px;overflow:hidden}
+.camera-card img{height:68px;border-radius:8px;object-fit:cover}.camera-card strong{font-size:12px;padding:5px 3px 0}.camera-card span{font-size:10px;padding:1px 3px 3px}
+.sheet-tabs{gap:6px;border:0}.sheet-tabs button{border:0;border-radius:12px;background:#f0f5f7;padding:10px}.sheet-tabs button[aria-selected=true]{background:#176b9c;color:white}
+/* Route: map is the main visual, choices read as a navigation sheet. */
+body[data-page=routes] .phone{background:#edf3f5;padding-bottom:100px}
+body[data-page=routes] header{padding:18px 20px 14px;background:#fff}
+body[data-page=routes] header .brand{font-size:21px;color:#154e70}
+body[data-page=routes] header h1{margin:10px 0 3px;font-size:25px;letter-spacing:-.03em}
+body[data-page=routes] header p{font-size:13px;color:#78909d}
+body[data-page=routes] .map-wrap{height:clamp(290px,43dvh,420px)}
+body[data-page=routes] #locate{border-radius:18px;color:#176b9c;box-shadow:0 3px 12px #153f5c26}
+body[data-page=routes] .panel{position:relative;margin:-22px 0 20px;padding:23px 20px 22px;background:#fff;border:0;border-radius:24px 24px 0 0;box-shadow:0 -5px 22px #1b3b4d12}
+body[data-page=routes] .panel h2{font-size:20px;letter-spacing:-.03em;color:#17394e}
+body[data-page=routes] .route-fields{border:0;gap:10px;margin:16px 0}
+body[data-page=routes] .route-field{padding:13px;background:#f2f7f9;border:0;border-radius:14px}
+body[data-page=routes] .route-field label{font-size:13px;color:#607e8f;margin-bottom:7px}
+body[data-page=routes] .field-row input{border:1px solid #e0ebef;border-radius:10px;background:white;min-height:44px}
+body[data-page=routes] .field-row button{border:0;border-radius:10px;background:#176b9c;color:white}
+body[data-page=routes] .field-tools button{border:0;border-radius:8px;color:#176b9c;background:#e1eff6}
+body[data-page=routes] .field-results button{border-radius:0;background:transparent;border-bottom:1px solid #dbe8ed}
+body[data-page=routes] .buttons button{border-radius:12px;min-height:48px}
+body[data-page=routes] .buttons button:first-child{background:#176b9c;border-color:#176b9c}
+body[data-page=routes] .buttons button:first-child:disabled{background:#a9bdc8;border-color:#a9bdc8}
+body[data-page=routes] #route-result{border-radius:16px;background:#edf6fb;padding:16px;margin-top:15px}
+body[data-page=routes] #route-summary{font-size:21px;color:#163f59}
+body[data-page=routes] #route-options button{border-radius:10px}
+body[data-page=routes] #start-navigation,body[data-page=routes] #stop-navigation{border-radius:11px;background:#176b9c}
+/* Report and history: clear, tactile controls and image-led records. */
+body[data-page=report] .phone,body[data-page=my] .phone{background:#f1f6f8}
+body[data-page=report] header,body[data-page=my] header{background:#fff;border:0;padding:20px 22px 24px}
+body[data-page=report] h1,body[data-page=my] h1{font-size:27px;margin:19px 0 4px}
+body[data-page=report] .content,body[data-page=my] .content{padding:14px 18px 28px}
+body[data-page=report] .card,body[data-page=my] .card{background:#fff;border:0;border-radius:16px;margin:0 0 12px;padding:18px}
+body[data-page=report] .photo{background:#e7f3f9;border:1px dashed #9ebecf;border-radius:16px;min-height:135px;padding:26px 20px}
+body[data-page=report] .photo strong{font-size:18px;color:#176b9c}
+body[data-page=report] input[type=text]{border-radius:10px;border:1px solid #dce9ee;background:#f8fbfc;padding:12px;font-size:16px}
+body[data-page=report] #report-map{height:240px;border-radius:12px}
+body[data-page=report] .choices button{background:#f1f6f8;border:1px solid #e2ecef;border-radius:10px}
+body[data-page=report] .choices button[aria-pressed=true]{background:#dceff9!important;border-color:#176b9c!important;color:#15577c!important}
+body[data-page=report] #save,body[data-page=my] .action-link{border-radius:12px;min-height:50px}
+body[data-page=my] #reports{padding:12px 0;min-height:92px}
+body[data-page=my] .report-photo,body[data-page=report] #preview{border-radius:10px}
+body[data-page=report] .disclaimer,body[data-page=my] .disclaimer{font-size:12px;color:#718997;line-height:1.6}
+@media(max-width:360px){body[data-page=home] .brand-sub{display:none}body[data-page=report] .content,body[data-page=my] .content{padding-left:12px;padding-right:12px}.camera-card{flex-basis:135px}}
