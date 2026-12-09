@@ -135,3 +135,5 @@ body[data-page=routes] nav{position:absolute;width:100%;bottom:0}
 body[data-page=routes] .maplibregl-ctrl-top-left{top:calc(72px + env(safe-area-inset-top))}
 body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(min(55dvh,465px) + 78px + env(safe-area-inset-bottom))!important}
 @media(max-height:640px){body[data-page=routes] .panel{max-height:52dvh}body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(52dvh + 78px + env(safe-area-inset-bottom))!important}}
+/* Keep the map from showing through the navigation bar's rounded corners. */
+body[data-page=home] .phone::before,body[data-page=routes] .phone::before{content:"";position:absolute;z-index:49;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom));background:#fff;pointer-events:none}
