@@ -137,3 +137,64 @@ body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(min(55dvh,465px
 @media(max-height:640px){body[data-page=routes] .panel{max-height:52dvh}body[data-page=routes] .maplibregl-ctrl-bottom-right{bottom:calc(52dvh + 78px + env(safe-area-inset-bottom))!important}}
 /* Keep the map from showing through the navigation bar's rounded corners. */
 body[data-page=home] .phone::before,body[data-page=routes] .phone::before{content:"";position:absolute;z-index:49;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom));background:#fff;pointer-events:none}
+/* 晴行：開放式資訊層級與一致的地圖介面。 */
+:root{--editorial-ink:#18374a;--editorial-muted:#687f8b;--editorial-blue:#17688e;--editorial-line:#dbe5e9;--editorial-paper:#fff}
+body{color:var(--editorial-ink);font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
+body[data-page] .phone{background:#f5f8f9}
+body[data-page] nav,body[data-page=home] nav{background:#fff;box-shadow:none;border-top:1px solid var(--editorial-line)}
+body[data-page] nav a,body[data-page=home] nav a{color:#788b95}
+body[data-page] nav a.active,body[data-page=home] nav a.active{color:var(--editorial-blue)!important;font-weight:700}
+/* Homepage: map and camera images carry the visual emphasis. */
+body[data-page=home] .home-header{background:#fff;box-shadow:none}
+body[data-page=home] .brand{color:var(--editorial-ink);font-size:23px;letter-spacing:.03em}
+body[data-page=home] .brand-sub{color:var(--editorial-muted)}
+body[data-page=home] .search>div:first-of-type{box-shadow:none;border:1px solid #cfdee4;background:#fff}
+body[data-page=home] .search button{background:var(--editorial-blue)}
+body[data-page=home] .home-sheet{box-shadow:none;border-top:1px solid var(--editorial-line)}
+body[data-page=home] .home-sheet[data-state=collapsed]{height:246px}
+.sheet-handle{padding:12px 20px 8px}.sheet-grip{background:#b8cbd2}
+.sheet-eyebrow{font-size:10px;letter-spacing:.03em;color:var(--editorial-muted)}
+.sheet-header h1{font-size:21px;letter-spacing:-.02em;color:var(--editorial-ink)}
+#sheet-toggle{background:transparent;color:var(--editorial-blue);padding:8px 2px;border-radius:0}
+#camera-strip{padding:0 20px 12px}.camera-strip-title strong{color:var(--editorial-muted);font-size:12px;font-weight:500}
+.camera-strip-title button{color:var(--editorial-blue)}
+.camera-card{border-radius:12px}
+body[data-page=home] #locate,body[data-page=routes] #locate{box-shadow:none;border:1px solid var(--editorial-line);color:var(--editorial-blue)}
+/* Route planning uses labels and rules instead of nested cards. */
+body[data-page=routes] header{box-shadow:none;border:1px solid var(--editorial-line)}
+body[data-page=routes] header .brand{color:var(--editorial-ink)}
+body[data-page=routes] .panel{box-shadow:none;border-top:1px solid var(--editorial-line);padding:20px 21px 22px}
+body[data-page=routes] .panel h2{font-size:23px;letter-spacing:-.025em;color:var(--editorial-ink)}
+body[data-page=routes] .panel>.hint{color:var(--editorial-muted)}
+body[data-page=routes] .route-fields{background:transparent;padding:0;margin:13px 0 14px;border-radius:0;border-top:1px solid var(--editorial-line)}
+body[data-page=routes] .route-field{padding:11px 0 10px}
+body[data-page=routes] .route-field+.route-field{border-top:1px solid var(--editorial-line)}
+body[data-page=routes] .route-field label{font-size:12px;color:var(--editorial-muted)}
+body[data-page=routes] .field-row input{border:1px solid #cbdbe1;background:#fff;border-radius:10px}
+body[data-page=routes] .field-row button{background:var(--editorial-blue);color:#fff}
+body[data-page=routes] .field-tools button{background:transparent;color:var(--editorial-blue);padding:6px 9px 6px 0;border-radius:0}
+body[data-page=routes] .field-tools button[aria-pressed=true]{background:transparent;color:var(--editorial-blue);text-decoration:underline;text-underline-offset:4px}
+body[data-page=routes] .buttons button:first-child{background:var(--editorial-blue);border-color:var(--editorial-blue)}
+body[data-page=routes] .buttons button:first-child:disabled{background:#b9cbd2;border-color:#b9cbd2}
+body[data-page=routes] #route-result{background:transparent;border-radius:0;border-top:1px solid var(--editorial-line);padding:16px 0 0}
+body[data-page=routes] #route-summary{font-size:23px;color:var(--editorial-ink)}
+body[data-page=routes] #route-options button{background:#fff;color:var(--editorial-blue);border:1px solid #c6dbe3}
+body[data-page=routes] #route-options button[aria-pressed=true]{background:var(--editorial-blue);color:white;border-color:var(--editorial-blue)}
+body[data-page=routes] #start-navigation,body[data-page=routes] #stop-navigation{background:var(--editorial-blue)}
+/* Report and history: open sections separated by fine rules. */
+body[data-page=report] .phone,body[data-page=my] .phone{background:#fff}
+body[data-page=report] header,body[data-page=my] header{background:#fff;border-bottom:1px solid var(--editorial-line);border-radius:0;padding:21px 22px 20px}
+body[data-page=report] h1,body[data-page=my] h1{font-size:27px;letter-spacing:-.025em;color:var(--editorial-ink)}
+body[data-page=report] .content,body[data-page=my] .content{padding:12px 22px 30px}
+body[data-page=report] .card,body[data-page=my] .card{background:transparent;border-radius:0;box-shadow:none;border-bottom:1px solid var(--editorial-line);padding:19px 0;margin:0}
+body[data-page=report] .photo{background:#f3f8fa;border:1px dashed #b6cbd3;border-radius:14px;padding:23px 18px;margin:6px 0 4px;min-height:120px}
+body[data-page=report] .photo strong{color:var(--editorial-blue)}
+body[data-page=report] input[type=text]{border-color:#cbdbe1;background:#fff}
+body[data-page=report] .choices button{border:1px solid #cbdbe1;background:#fff;color:#345567;border-radius:10px}
+body[data-page=report] .choices button[aria-pressed=true]{border-color:var(--editorial-blue)!important;background:#eaf4f8!important;color:var(--editorial-blue)!important}
+body[data-page=report] #save,body[data-page=my] .action-link{background:var(--editorial-blue);color:#fff;border-radius:12px}
+body[data-page=report] #save:disabled{background:#fff;color:#94a9b1;border-color:#cbdbe1}
+body[data-page=my] #reports{border-bottom:1px solid var(--editorial-line)}
+body[data-page=my] .report-photo{border-radius:12px}
+body[data-page=report] .disclaimer,body[data-page=my] .disclaimer{color:var(--editorial-muted)}
+.photo-modal-frame{box-shadow:none}
