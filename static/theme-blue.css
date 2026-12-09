@@ -49,3 +49,30 @@ body[data-page=home] nav a.active,nav .active,nav span{background:transparent!im
 body[data-page=home] nav a.active{border-top:2px solid #176488;border-radius:0}
 .panel,.card,.nearby-card,.camera-item,.photo-modal-frame{border-radius:2px;box-shadow:none}
 .buttons button,.primary,.secondary,.track-location,.nearby-card button,.photo-modal-frame button,#route-options button,#start-navigation,#stop-navigation{border-radius:2px}
+
+/* Consistent frame and navigation across all four screens. */
+body[data-page=report] .phone,body[data-page=my] .phone{max-width:520px;min-height:100dvh;background:#f7f9f8;padding-bottom:100px}
+body[data-page=report] header,body[data-page=my] header{padding:20px 24px 18px;background:#fff;border-bottom:1px solid #dbe5e7}
+body[data-page=report] .status,body[data-page=my] .status{padding:0;font-size:12px;color:#71858b}
+body[data-page=report] .status span:first-child,body[data-page=my] .status span:first-child{font-size:22px;font-weight:800;color:#17556f}
+body[data-page=report] h1,body[data-page=my] h1{font-size:26px;letter-spacing:-.03em;margin:20px 0 5px;color:#173442}
+body[data-page=report] header>p,body[data-page=my] header>p{font-size:14px;line-height:1.5;margin:0;color:#60767d}
+body[data-page=report] .content,body[data-page=my] .content{padding:8px 24px 28px}
+body[data-page=report] .card,body[data-page=my] .card{margin:0;padding:20px 0;background:transparent;border:0;border-bottom:1px solid #dbe5e7;border-radius:0}
+body[data-page=report] .photo{min-height:126px;padding:26px 18px;margin:12px 0 0;background:#eaf2f4;border:1px dashed #aabfc5;cursor:pointer}
+body[data-page=report] .photo strong{font-size:18px;color:#17556f}
+body[data-page=report] .photo span{margin:8px 0 0}
+body[data-page=report] .card strong,body[data-page=my] .card strong{font-size:17px;color:#173442}
+body[data-page=report] input[type=text]{background:transparent;border-color:#aabfc5;padding:12px 0;font-size:16px}
+body[data-page=report] #report-map{height:260px;border-radius:0}
+body[data-page=report] .choices{margin:14px 0 0;gap:8px}
+body[data-page=report] .choices button{border:1px solid #cad9dd;border-radius:2px;background:#fff;padding:13px 4px;color:#395762}
+body[data-page=report] .choices button[aria-pressed=true]{background:#e8f2f4!important;border-color:#176488!important;color:#17556f!important;outline:0}
+body[data-page=report] #save,body[data-page=my] .action-link{margin-top:14px;border-radius:2px;padding:16px;font-size:15px}
+body[data-page=report] .disclaimer,body[data-page=my] .disclaimer{font-size:13px;line-height:1.65;color:#60767d}
+body[data-page=my] #reports{min-height:80px;padding:18px 0;color:#60767d;line-height:1.6}
+body[data-page=my] .report-photo,body[data-page=report] #preview{border-radius:0}
+body[data-page=routes] nav,body[data-page=report] nav,body[data-page=my] nav{position:fixed;bottom:0;z-index:900;width:min(520px,100%);height:calc(74px + env(safe-area-inset-bottom));padding:4px 4px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;background:#fff;border-top:1px solid #dbe5e7;box-shadow:none}
+body[data-page=routes] nav a,body[data-page=report] nav a,body[data-page=my] nav a{min-width:62px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px;font-size:12px;color:#6d8294;text-decoration:none;background:transparent}
+body[data-page=routes] nav a span,body[data-page=report] nav a span,body[data-page=my] nav a span{font-size:23px;line-height:1;color:inherit;background:transparent!important}
+body[data-page=routes] nav a.active,body[data-page=report] nav a.active,body[data-page=my] nav a.active{color:#176488;font-weight:700;border-top:2px solid #176488;border-radius:0}
