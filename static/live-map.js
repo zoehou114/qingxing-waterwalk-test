@@ -61,7 +61,8 @@
       const localBox=[center.lng-lonSpan,center.lat-latSpan,center.lng+lonSpan,center.lat+latSpan].map(n=>n.toFixed(5)).join(',');
       const nationalBox='118,21,123,26.5';
       const url=category?`https://photon.komoot.io/reverse?lat=${center.lat}&lon=${center.lng}&radius=5&limit=30&osm_tag=${encodeURIComponent(category)}`:queryUrl(alias?nationalBox:localBox);
-      let data,failed=false;try{const response=await fetch(url);if(!response.ok)throw Error();data=await response.json();if(!category&&!alias&&!(data.features||[]).length){const broad=await fetch(queryUrl(nationalBox));if(!broad.ok)throw Error();data=await broad.json()}}catch(e){failed=true;data={features:[]}}if(!current())return;
+      async function fetchSearch(target){const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);try{return await fetch(target,{signal:abort.signal})}finally{clearTimeout(timer)}}
+      let data,failed=false;try{const response=await fetchSearch(url);if(!response.ok)throw Error();data=await response.json();if(!category&&!alias&&!(data.features||[]).length){const broad=await fetchSearch(queryUrl(nationalBox));if(!broad.ok)throw Error();data=await broad.json()}}catch(e){failed=true;data={features:[]}}if(!current())return;
       const seen=new Set(),list=[];
       const distance=(lat,lon)=>{const r=Math.PI/180,dy=(lat-center.lat)*r,dx=(lon-center.lng)*r,x=Math.sin(dy/2)**2+Math.cos(lat*r)*Math.cos(center.lat*r)*Math.sin(dx/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,x)))};
       if(alias?.coords)list.push({name:alias.name,coords:alias.coords,dist:distance(alias.coords[1],alias.coords[0]),place:alias.place});
