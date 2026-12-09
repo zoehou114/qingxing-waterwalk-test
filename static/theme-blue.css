@@ -23,3 +23,29 @@ body[data-page=routes] .field-results button:hover{background:#f3f7fa}
 body[data-page=routes] .field-results button strong{color:#1b3749;font-size:15px;font-weight:600}
 body[data-page=routes] .field-results button span{color:#657783;font-size:12px}
 body[data-page=routes] #route-result{border-radius:5px}
+/* A quieter, open interface across the map and forms. */
+:root{--ink:#173442;--blue:#176488;--soft:#f4f8f8;--line:#dbe5e7}
+body,.phone{background:#f7f9f8;color:var(--ink)}
+header{background:#fff}
+body[data-page=home] .home-header{background:#fff;border-bottom:1px solid var(--line);padding-bottom:10px}
+body[data-page=home] .search>div:first-of-type{border:1px solid #b9cbd0;border-radius:2px;box-shadow:none}
+body[data-page=home] .search button{border-radius:2px;background:#176488}
+body[data-page=home] #search-results{border-radius:0;box-shadow:none;border:1px solid var(--line)}
+body[data-page=home] .home-sheet{border-radius:0;box-shadow:none;border-top:1px solid #b8c9cd}
+.sheet-grip{background:#849ba2;border-radius:0}
+.sheet-eyebrow{letter-spacing:.04em;color:#6b7f85}
+#sheet-toggle{border-radius:2px;background:transparent;color:#176488;padding:8px}
+body[data-page=home] #locate,#choose-camera-again{border:1px solid #c4d2d4;border-radius:2px;box-shadow:none}
+.camera-card{border:0;border-radius:0;background:transparent;padding:0 10px 0 0;border-right:1px solid var(--line)}
+.camera-card img{border-radius:0;height:58px}
+.camera-card strong{padding-top:4px}
+.camera-carousel{gap:10px}
+.sheet-tabs{border-bottom:1px solid var(--line)}
+.sheet-tabs button{border-radius:0;background:transparent;color:#526a72;border-bottom:2px solid transparent}
+.sheet-tabs button[aria-selected=true]{background:transparent;color:#176488;border-color:#176488}
+body[data-page=home] .track-location,body[data-page=home] .home-actions a{border-radius:2px}
+body[data-page=home] nav{border-top:1px solid var(--line);box-shadow:none}
+body[data-page=home] nav a.active,nav .active,nav span{background:transparent!important;color:#176488!important}
+body[data-page=home] nav a.active{border-top:2px solid #176488;border-radius:0}
+.panel,.card,.nearby-card,.camera-item,.photo-modal-frame{border-radius:2px;box-shadow:none}
+.buttons button,.primary,.secondary,.track-location,.nearby-card button,.photo-modal-frame button,#route-options button,#start-navigation,#stop-navigation{border-radius:2px}
