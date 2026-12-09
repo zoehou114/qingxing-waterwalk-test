@@ -227,3 +227,24 @@ body[data-page=home] #locate{bottom:calc(363px + env(safe-area-inset-bottom))}
 #camera-carousel:focus{outline:none}
 
 body[data-page=routes].route-preview #route-result>.route-legend{display:block;font-size:10px;color:#607b8b;margin:2px 0}
+
+/* Navigation keeps guidance and trip progress visible over the map. */
+body[data-page=routes].navigating header,body[data-page=routes].navigating .panel,body[data-page=routes].navigating nav,body[data-page=routes].navigating .phone::before{display:none}
+body[data-page=routes].navigating #locate{top:calc(100px + env(safe-area-inset-top))}
+body[data-page=routes].navigating .maplibregl-ctrl-top-left{top:calc(94px + env(safe-area-inset-top))}
+body[data-page=routes].navigating .maplibregl-ctrl-bottom-right{bottom:calc(152px + env(safe-area-inset-bottom))!important}
+body[data-page=routes] #navigation{position:absolute;inset:0;z-index:60;pointer-events:none}
+body[data-page=routes] #navigation .nav-guidance{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:16px;min-height:72px;padding:13px 17px;border-radius:16px;background:#176b9c;color:white}
+body[data-page=routes] #nav-arrow{font-size:38px;line-height:1;min-width:34px;text-align:center;font-weight:700}
+body[data-page=routes] #navigation .nav-guidance-label{display:block;font-size:12px;opacity:.8;margin-bottom:4px}
+body[data-page=routes] #navigation #nav-instruction{display:block;font-size:18px;line-height:1.35;color:white}
+body[data-page=routes] #navigation .nav-bottom{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(14px + env(safe-area-inset-bottom));pointer-events:auto}
+body[data-page=routes] #navigation .nav-metrics{display:flex;align-items:stretch}
+body[data-page=routes] #navigation .nav-metrics>div{flex:1;min-width:0;padding:0 8px}
+body[data-page=routes] #navigation .nav-metrics>div+div{border-left:1px solid #dce7eb}
+body[data-page=routes] #navigation .nav-metrics strong{display:block;font-size:20px;line-height:1.25;color:#173d52;white-space:nowrap}
+body[data-page=routes] #navigation .nav-metrics span{display:block;margin-top:4px;font-size:12px;color:#647c89}
+body[data-page=routes] #navigation .nav-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}
+body[data-page=routes] #navigation #nav-warning{margin:0;color:#617987;font-size:11px;line-height:1.4}
+body[data-page=routes] #navigation #stop-navigation{flex:none;border:0;border-radius:10px;padding:10px 14px;background:#176b9c;color:white;font-weight:700}
+@media(max-width:350px){body[data-page=routes] #navigation .nav-metrics strong{font-size:16px}}
