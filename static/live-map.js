@@ -6,6 +6,7 @@
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
   let points=[null,null],markers=[null,null],controller=null,ready=false,reports=[],reportsLoaded=false,activePick=null,openReport=null,searchMarker=null,locationMarker=null,watchId=null,currentLocation=null;
   map.on('load',()=>{
+    const credits=map.getContainer().querySelector('.maplibregl-ctrl-attrib');if(credits){credits.open=false;credits.classList.remove('maplibregl-compact-show')}
     ready=true;
     const style=map.getStyle();
     // Suppress the small local settlement labels while keeping city-level labels.
